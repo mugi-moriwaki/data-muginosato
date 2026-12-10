@@ -2,6 +2,8 @@
 // 受付のページ（Google Apps Script）を中に出すだけ。
 // - お送りしたリンク（https://data.muginosato.com/?t=…）→ その t を渡す
 // - パスワード設定のご案内（?p=…）→ その p を渡す
+// - パスワードを設定した専用ページのご案内（?u=…＝ページの印・16けた）→ その u を渡す（2026-12-10）
+//   ＝受付は入る画面を出し、この端末が覚えている番号が別の専用ページの物なら、そのページを出さない
 // - 何も付いていない data.muginosato.com → 🔑 お客様専用ページの「メールアドレスとパスワードで開く」画面（2026-12-04）
 // ⚠ 秘密の物（合言葉・鍵）はここに書かない。出してよいのは下の APP のページだけ（ほかのアドレスは中に出さない）。
 // 🔑 中のページで入った端末の番号は、このページ（data.muginosato.com）の保存場所に覚える（中のページから頼まれた時だけ・中のページにだけ返す）。
@@ -28,7 +30,7 @@
   var framed = true;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
   if (framed) {
-    say('恐れ入りますが、このページは https://data.muginosato.com/ を直接開いてご利用ください。');
+    say('このページは https://data.muginosato.com/ を直接開いて利用してください。');
     return;
   }
 
@@ -40,6 +42,8 @@
   }
   var t = q.get('t') || '';
   var p = q.get('p') || '';
+  var u = q.get('u') || '';
+  if (!/^[0-9a-f]{16}$/.test(u)) u = '';   // 形の違う印は使わない（ふつうの入る画面）
   if (t && !/^d[0-9a-f]{40}$/.test(t)) {
     say('このリンクは現在利用できません。メールに記載のリンクを、そのまま開いてください。');
     return;
@@ -52,7 +56,7 @@
     say('ただいま準備中です。しばらく経ってから、もう一度開いてください。');
     return;
   }
-  var src = APP + (t ? '?t=' + encodeURIComponent(t) : p ? '?p=' + encodeURIComponent(p) : '');
+  var src = APP + (t ? '?t=' + encodeURIComponent(t) : p ? '?p=' + encodeURIComponent(p) : u ? '?u=' + u : '');
 
   var f = document.createElement('iframe');
   f.src = src;
@@ -113,7 +117,7 @@
       clear();
       r.ok = true;
     } else if (d.type === 'clean') {
-      // 使い終わったご案内（?p=…）・前のリンク（?t=…）をアドレスから外す（読み直しで同じ物を開かないように）
+      // 使い終わったご案内（?p=…・?u=…）・前のリンク（?t=…）をアドレスから外す（読み直しで同じ物を開かないように）
       try { history.replaceState(null, '', location.pathname); } catch (err) {}
       direct.href = APP;
       r.ok = true;
