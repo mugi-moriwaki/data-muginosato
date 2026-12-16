@@ -25,32 +25,53 @@ body {
   font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
 .bar {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
   padding: 10px max(16px, env(safe-area-inset-left, 0px));
   padding-top: calc(10px + env(safe-area-inset-top, 0px));
   background: var(--bar);
   color: var(--bar-fg);
 }
+/* 帯の中身はお客様のページの中身と同じ幅（680px・真ん中）＝広い画面でも［使い方］が中身の右の端の上に来る（2026-12-16） */
+.bar .in {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto;
+}
 .bar .name { font-weight: 700; font-size: 17px; }
 .bar .sub { font-size: 14px; opacity: .85; }
-/* 使い方（説明書 guide/ を新しいタブで・2026-12-16） */
+/* 使い方（説明書 guide/ を新しいタブで・2026-12-16）＝白い地で目立つように */
 .bar .help {
   margin-left: auto;
   align-self: center;
   flex: none;
-  padding: 5px 12px;
-  border: 1px solid rgba(255, 255, 255, .55);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 7px;
   border-radius: 8px;
-  color: var(--bar-fg);
-  font-size: 13px;
+  background: #ffffff;
+  color: var(--bar);
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
 }
-.bar .help:hover { background: rgba(255, 255, 255, .12); }
+.bar .help .q {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bar);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+}
+.bar .help:hover { background: #e4ebf7; }
 .bar .help:focus-visible { outline: 2px solid var(--bar-fg); outline-offset: 2px; }
 main { flex: 1; display: flex; min-height: 0; }
 main iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
