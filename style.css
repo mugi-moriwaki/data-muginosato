@@ -35,6 +35,23 @@ body {
 }
 .bar .name { font-weight: 700; font-size: 17px; }
 .bar .sub { font-size: 14px; opacity: .85; }
+/* 使い方（説明書 guide/ を新しいタブで・2026-12-16） */
+.bar .help {
+  margin-left: auto;
+  align-self: center;
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 8px;
+  color: var(--bar-fg);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bar .help:hover { background: rgba(255, 255, 255, .12); }
+.bar .help:focus-visible { outline: 2px solid var(--bar-fg); outline-offset: 2px; }
 main { flex: 1; display: flex; min-height: 0; }
 main iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
 .msg { margin: 32px auto; padding: 0 16px; max-width: 560px; line-height: 1.7; }
