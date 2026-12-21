@@ -308,8 +308,8 @@ figure{margin:0}
   <li><span class="n">A</span><span>ページの名前と、いま使っている人の名前・メールアドレスです。使い終わったら［ログアウト］を押すと、次はパスワードが必要になります。</span></li>
   <li><span class="n">B</span><span>［ファイルを送る］で、麦の郷印刷へファイルを送ります（「<a href="#send">5 送る</a>」）。隣の［すべてダウンロード］で、麦の郷印刷からのファイルをまとめて保存できます。右の［アイコン］［一覧］で、並べ方を切り替えられます。</span></li>
   <li><span class="n">C</span><span><b>麦の郷印刷から</b>：麦の郷印刷が送ったファイルです。まだダウンロードも表示もしていないファイルがあると「新着」と件数が出ます（表示しただけでも確認済みになります）。<br><b>送信したファイル</b>：お客様が送ったファイルです。</span></li>
-  <li><span class="n">D</span><span>ファイル名で探したり、並べ替えたりできます。</span></li>
-  <li><span class="n">E</span><span>ファイル1つずつのカードです。名前・大きさ・ダウンロードできる期限が書いてあります。</span></li>
+  <li><span class="n">D</span><span>ファイル名（コメントの言葉でも）で探したり、並べ替えたりできます。</span></li>
+  <li><span class="n">E</span><span>ファイル1つずつのカードです。名前・大きさ・ダウンロードできる期限が書いてあります。そのファイルについてのコメントがあるときは、名前の下に「コメント：」と出ます。</span></li>
   <li><span class="n">F</span><span>ファイルの件数と、この7日間に送った量です。送れる量には上限があります（「<a href="#rules">8 決まりごと</a>」）。</span></li>
   <li><span class="n">G</span><span>画面の下には、使うときの決まりが書いてあります。</span></li>
  </ol>
@@ -323,7 +323,7 @@ figure{margin:0}
  <div class="step">
   <div class="txt">
    <h3><span class="k">手順1</span>お知らせのメールが届きます</h3>
-   <p>件名は<b>「【麦の郷印刷】データをお届けしました」</b>です。ファイルが2つ以上のときは「【麦の郷印刷】データをお届けしました（3件）」のように件数が付きます。載せたファイルの名前と、受け取れる期限が書いてあります。担当者からのメッセージが入っていることもあります。</p>
+   <p>件名は<b>「【麦の郷印刷】データをお届けしました」</b>です。ファイルが2つ以上のときは「【麦の郷印刷】データをお届けしました（3件）」のように件数が付きます。載せたファイルの名前と、受け取れる期限が書いてあります。担当者からのメッセージや、ファイルごとのコメント（ファイル名の下の「コメント：」）が入っていることもあります。</p>
    <p>メールのリンクを押すと、専用ページが開きます。その端末でパスワードを覚えていないときは、メールアドレスとパスワードを入力してください。https://data.muginosato.com/ から開いてもかまいません。</p>
   </div>
   <figure class="fig">
@@ -403,7 +403,7 @@ figure{margin:0}
    <ol class="pts">
     <li><span class="n">C</span><span>黄色の枠に、選んだファイルが並びます。見出しに「送信待ちのファイル（〇件・まだ送信されていません）」と出ているとおり、まだ送られていません。</span></li>
     <li><span class="n">D</span><span>間違えて選んだファイルは［取り消す］で外します。</span></li>
-    <li><span class="n">E</span><span>担当者に伝えたいことがあれば、「メッセージ（任意）」に書きます。書かなくても送れます。メッセージは「送信したファイル」にも表示され、このページを利用する他の方も確認できます。</span></li>
+    <li><span class="n">E</span><span>担当者に伝えたいことがあれば書きます。ファイルごとに伝えたいことは、ファイル名の下の「このファイルへのコメント（任意）」に、まとめて伝えたいことは「メッセージ（任意）」に書きます。どちらも書かなくても送れます。<b>ファイルごとにコメントを書いても、まとめて1回で送信できます。</b>コメントとメッセージは「送信したファイル」にも表示され、このページを利用する他の方も確認できます。</span></li>
    </ol>
    <h3 style="margin-top:14px"><span class="k">手順3</span>［送信する］を押します</h3>
    <ol class="pts">
@@ -412,12 +412,13 @@ figure{margin:0}
    </ol>
   </div>
   <figure class="fig">
-   <div class="shot"><img src="shots/08.png" alt="送信待ちの画面" width="694" height="630">
-    <span class="n pin" style="left:29.7%;top:7.1%">C</span>
-    <span class="n pin" style="left:82.1%;top:14.6%">D</span>
-    <span class="n pin" style="left:30.3%;top:44%">E</span>
-    <span class="n pin" style="left:30.3%;top:75.2%">F</span>
-    <span class="n pin" style="left:30.3%;top:85.1%">G</span></div>
+   <div class="shot"><img src="shots/08.png" alt="送信待ちの画面" width="694" height="732">
+    <span class="n pin" style="left:29.7%;top:6.1%">C</span>
+    <span class="n pin" style="left:82.1%;top:12.6%">D</span>
+    <span class="n pin" style="left:30.3%;top:19.5%">E</span>
+    <span class="n pin" style="left:30.3%;top:48.8%">E</span>
+    <span class="n pin" style="left:30.3%;top:75.7%">F</span>
+    <span class="n pin" style="left:30.3%;top:84.2%">G</span></div>
    <figcaption class="figcap">図9　送信待ちの画面</figcaption>
   </figure>
  </div>
@@ -444,7 +445,7 @@ figure{margin:0}
     <li><span class="n">I</span><span>緑の枠に<b>「✓ 〇 件のファイルを受け付けました」</b>と出たら、送信は終わりです。担当者にも知らせが届きます。</span></li>
     <li><span class="n">J</span><span>送ったファイルが「送信したファイル」に並び、「✓ 今回送信しました」と出ます。</span></li>
    </ol>
-   <p>送った方のメールアドレスにだけ、<b>「【麦の郷印刷】データを受け付けました」</b>のメールが届きます。送ったファイル名と受付日時、メッセージを書いたときはその文も書いてあります。他にもファイルがあるときは、続けて送れます。</p>
+   <p>送った方のメールアドレスにだけ、<b>「【麦の郷印刷】データを受け付けました」</b>のメールが届きます。送ったファイル名と受付日時、メッセージやコメントを書いたときはその文も書いてあります。他にもファイルがあるときは、続けて送れます。</p>
   </div>
   <figure class="fig">
    <div class="shot"><img src="shots/10.png" alt="送信が終わったときの画面" width="705" height="776">
@@ -462,8 +463,8 @@ figure{margin:0}
   <div class="txt">
    <ol class="pts">
     <li><span class="n">A</span><span>左の<b>「送信したファイル」</b>を押すと、これまでに送ったファイルが並びます。</span></li>
-    <li><span class="n">B</span><span>ファイルが多いときは、「ファイル名で探す」に名前の一部を入れると絞り込めます。並べ替え（新しい順・古い順・名前順・容量の大きい順・送信した人ごと）もできます。</span></li>
-    <li><span class="n">C</span><span>カードには、送った日時と送った人が書いてあります。</span></li>
+    <li><span class="n">B</span><span>ファイルが多いときは、「ファイル名で探す」に名前の一部を入れると絞り込めます（コメントの言葉でも探せます）。並べ替え（新しい順・古い順・名前順・容量の大きい順・送信した人ごと）もできます。</span></li>
+    <li><span class="n">C</span><span>カードには、送った日時と送った人が書いてあります。コメントを書いたときは、その文も書いてあります。</span></li>
     <li><span class="n">D</span><span>［表示］で中身を表示したり、［ダウンロード］で保存したりできます。</span></li>
     <li><span class="n">E</span><span>画面の下に、使うときの決まりが書いてあります。</span></li>
    </ol>
